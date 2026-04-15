@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bwisagu Surprise | Kamal Boro</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --boro-yellow: #FFD700;
+            --boro-green: #2E8B57;
+            --boro-red: #D22B2B;
+        }
+        
+        body, html {
+            margin: 0; padding: 0;
+            height: 100%; width: 100%;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        /* FULL CLARITY BACKGROUND */
+        .bg-image {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            /* REPLACE THE URL BELOW WITH YOUR IMAGE */
+            background-image: url('zoomee.jpg');
+            background-size: cover;
+            background-position: center;
+            z-index: -1; /* Puts it behind everything */
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        /* GLASS MORPHISM EFFECT (Keeps background clear but text readable) */
+        #wish-container, #start-screen {
+            background: rgba(255, 255, 255, 0.2); /* Transparent white */
+            backdrop-filter: blur(10px); /* Blurs only the area behind the box */
+            -webkit-backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            max-width: 85%;
+        }
+
+        #reveal-btn {
+            background-color: var(--boro-red);
+            color: white; border: none;
+            padding: 20px 50px; font-size: 1.5rem;
+            border-radius: 50px; cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            transition: 0.3s;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        #reveal-btn:hover { transform: scale(1.05); }
+
+        h1 { color: #fff; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        h2 { color: var(--boro-yellow); text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
+        p { color: white; font-size: 1.2rem; font-weight: 500; }
+
+        .hidden { display: none; }
+
+        .signature {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            color: white;
+            font-weight: bold;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
+            background: rgba(0,0,0,0.3);
+            padding: 8px 15px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-image"></div>
+
+    <div class="content-wrapper">
+        <div id="start-screen">
+            <h1>A Special Bwisagu Wish</h1>
+            <button id="reveal-btn" onclick="showSurprise()">Click to Open 🎁</button>
+        </div>
+
+        <div id="wish-container" class="hidden">
+            <h1>Gwdan Bwswrni Gwjwn Hamglainaijwng!</h1>
+            <h2>Happy Bwisagu 2026! 🌸</h2>
+            <p>May your life be filled with the colors of Spring <br> and the joy of our traditions.</p>
+            <div style="font-size: 3rem;">🎷🦋🎻</div>
+        </div>
+    </div>
+
+    <div class="signature">
+        With love, Kamal Boro
+    </div>
+
+    <script>
+        function showSurprise() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('wish-container').classList.remove('hidden');
+            
+            var end = Date.now() + (5 * 1000);
+            var colors = ['#FFD700', '#2E8B57', '#D22B2B'];
+
+            (function frame() {
+              confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: colors });
+              confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: colors });
+              if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+        }
+    </script>
+</body>
+</html>
